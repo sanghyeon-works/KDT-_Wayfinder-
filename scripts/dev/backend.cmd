@@ -12,4 +12,7 @@ if not exist "%PY%" (
   exit /b 1
 )
 
+rem Model is already cached (HF_HOME=D:\hf-cache); reaching the Hub has hung requests before.
+set "HF_HUB_OFFLINE=1"
+
 "%PY%" -m uvicorn app.main:app --reload --reload-dir "%BACKEND%\app" --app-dir "%BACKEND%" --host 127.0.0.1 --port 8000
